@@ -1,6 +1,7 @@
-from rl_agents.post01_foundations import build_preference_dataset
+from rl_agents.post01_foundations import PreferenceBandit, collect_bandit_preferences
 
 
 def main() -> None:
-    df = build_preference_dataset(n_samples=5, seed=3)
-    print("RL_Agents ready. Sample preference rows:", len(df))
+    bandit = PreferenceBandit(seed=7)
+    df = collect_bandit_preferences(bandit, n_pairs=5, seed=3)
+    print("RL_Agents ready. Sample preference pairs:", len(df))
